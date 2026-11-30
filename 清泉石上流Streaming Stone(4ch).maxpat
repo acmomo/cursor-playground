@@ -11765,9 +11765,12 @@
                     "id": "obj-213",
                     "maxclass": "newobj",
                     "text": "keyup",
-                    "numinlets": 1,
-                    "numoutlets": 1,
+                    "numinlets": 0,
+                    "numoutlets": 4,
                     "outlettype": [
+                        "int",
+                        "int",
+                        "int",
                         "int"
                     ],
                     "patching_rect": [
