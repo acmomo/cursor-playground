@@ -195,21 +195,6 @@
    },
    {
     "box": {
-     "maxclass": "comment",
-     "text": "慢慢倒回",
-     "patching_rect": [
-      340,
-      225,
-      80,
-      20
-     ],
-     "id": "obj-10",
-     "numinlets": 1,
-     "numoutlets": 0
-    }
-   },
-   {
-    "box": {
      "maxclass": "message",
      "text": "1 800",
      "outlettype": [
@@ -221,7 +206,7 @@
       48.0,
       22
      ],
-     "id": "obj-11",
+     "id": "obj-10",
      "numinlets": 2,
      "numoutlets": 1
     }
@@ -239,7 +224,7 @@
       55.2,
       22
      ],
-     "id": "obj-12",
+     "id": "obj-11",
      "numinlets": 2,
      "numoutlets": 1
     }
@@ -257,25 +242,7 @@
       55.2,
       22
      ],
-     "id": "obj-13",
-     "numinlets": 2,
-     "numoutlets": 1
-    }
-   },
-   {
-    "box": {
-     "maxclass": "message",
-     "text": "-0.5 3000",
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      340,
-      250,
-      76.8,
-      22
-     ],
-     "id": "obj-14",
+     "id": "obj-12",
      "numinlets": 2,
      "numoutlets": 1
     }
@@ -294,7 +261,7 @@
       44.0,
       22
      ],
-     "id": "obj-15",
+     "id": "obj-13",
      "numinlets": 2,
      "numoutlets": 2
     }
@@ -304,60 +271,12 @@
      "maxclass": "comment",
      "text": "line~：左入口收“目标 时间”，输出平滑变化的速度（信号）",
      "patching_rect": [
-      470,
+      360,
       250,
-      380,
-      20
-     ],
-     "id": "obj-16",
-     "numinlets": 1,
-     "numoutlets": 0
-    }
-   },
-   {
-    "box": {
-     "maxclass": "comment",
-     "text": "回到开头",
-     "patching_rect": [
-      300,
-      310,
-      80,
-      20
-     ],
-     "id": "obj-17",
-     "numinlets": 1,
-     "numoutlets": 0
-    }
-   },
-   {
-    "box": {
-     "maxclass": "message",
-     "text": "0",
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      380,
-      310,
-      30,
-      22
-     ],
-     "id": "obj-18",
-     "numinlets": 2,
-     "numoutlets": 1
-    }
-   },
-   {
-    "box": {
-     "maxclass": "comment",
-     "text": "数字 = 跳到第几毫秒",
-     "patching_rect": [
       420,
-      310,
-      180,
       20
      ],
-     "id": "obj-19",
+     "id": "obj-14",
      "numinlets": 1,
      "numoutlets": 0
     }
@@ -376,7 +295,7 @@
       200,
       22
      ],
-     "id": "obj-20",
+     "id": "obj-15",
      "numinlets": 3,
      "numoutlets": 2
     }
@@ -391,7 +310,7 @@
       600,
       20
      ],
-     "id": "obj-21",
+     "id": "obj-16",
      "numinlets": 1,
      "numoutlets": 0
     }
@@ -409,7 +328,7 @@
       51.2,
       22
      ],
-     "id": "obj-22",
+     "id": "obj-17",
      "numinlets": 2,
      "numoutlets": 1
     }
@@ -424,7 +343,7 @@
       200,
       20
      ],
-     "id": "obj-23",
+     "id": "obj-18",
      "numinlets": 1,
      "numoutlets": 0
     }
@@ -440,7 +359,7 @@
       320,
       22
      ],
-     "id": "obj-24",
+     "id": "obj-19",
      "numinlets": 4,
      "numoutlets": 0
     }
@@ -455,7 +374,7 @@
       480,
       20
      ],
-     "id": "obj-25",
+     "id": "obj-20",
      "numinlets": 1,
      "numoutlets": 0
     }
@@ -477,11 +396,23 @@
    {
     "patchline": {
      "source": [
+      "obj-10",
+      0
+     ],
+     "destination": [
+      "obj-13",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
       "obj-11",
       0
      ],
      "destination": [
-      "obj-15",
+      "obj-13",
       0
      ]
     }
@@ -493,7 +424,7 @@
       0
      ],
      "destination": [
-      "obj-15",
+      "obj-13",
       0
      ]
     }
@@ -513,23 +444,11 @@
    {
     "patchline": {
      "source": [
-      "obj-14",
-      0
-     ],
-     "destination": [
-      "obj-15",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
       "obj-15",
       0
      ],
      "destination": [
-      "obj-20",
+      "obj-17",
       0
      ]
     }
@@ -537,11 +456,11 @@
    {
     "patchline": {
      "source": [
-      "obj-18",
+      "obj-17",
       0
      ],
      "destination": [
-      "obj-20",
+      "obj-19",
       0
      ]
     }
@@ -549,35 +468,11 @@
    {
     "patchline": {
      "source": [
-      "obj-20",
+      "obj-17",
       0
      ],
      "destination": [
-      "obj-22",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-22",
-      0
-     ],
-     "destination": [
-      "obj-24",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-22",
-      0
-     ],
-     "destination": [
-      "obj-24",
+      "obj-19",
       1
      ]
     }
@@ -585,11 +480,11 @@
    {
     "patchline": {
      "source": [
-      "obj-22",
+      "obj-17",
       0
      ],
      "destination": [
-      "obj-24",
+      "obj-19",
       2
      ]
     }
@@ -597,11 +492,11 @@
    {
     "patchline": {
      "source": [
-      "obj-22",
+      "obj-17",
       0
      ],
      "destination": [
-      "obj-24",
+      "obj-19",
       3
      ]
     }
