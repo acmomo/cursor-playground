@@ -13,7 +13,7 @@
             80.0,
             40.0,
             720.0,
-            680.0
+            920.0
         ],
         "gridsize": [
             15.0,
@@ -632,7 +632,7 @@
                     },
                     "patching_rect": [
                         36.0,
-                        420.0,
+                        520.0,
                         340.0,
                         22.0
                     ],
@@ -649,8 +649,8 @@
                     "numoutlets": 0,
                     "patching_rect": [
                         36.0,
-                        500.0,
-                        340.0,
+                        748.0,
+                        219.625,
                         22.0
                     ],
                     "text": "dac~ 1 2 3 4 5 6"
@@ -666,7 +666,7 @@
                     "numoutlets": 0,
                     "patching_rect": [
                         36.0,
-                        536.0,
+                        792.0,
                         520.0,
                         20.0
                     ],
@@ -683,7 +683,7 @@
                     "numoutlets": 0,
                     "patching_rect": [
                         36.0,
-                        562.0,
+                        818.0,
                         480.0,
                         20.0
                     ],
@@ -700,11 +700,147 @@
                     "numoutlets": 0,
                     "patching_rect": [
                         36.0,
-                        588.0,
+                        844.0,
                         440.0,
                         20.0
                     ],
                     "text": "先打开 Max 上方的音频。后面 7 8 9 不用。"
+                }
+            },
+            {
+                "box": {
+                    "fontname": "Arial",
+                    "fontsize": 12.0,
+                    "id": "minus",
+                    "maxclass": "newobj",
+                    "numinlets": 2,
+                    "numoutlets": 1,
+                    "outlettype": [
+                        "int"
+                    ],
+                    "patching_rect": [
+                        130.0,
+                        404.0,
+                        36.0,
+                        22.0
+                    ],
+                    "text": "- 1"
+                }
+            },
+            {
+                "box": {
+                    "columns": 6,
+                    "id": "radio",
+                    "maxclass": "radiogroup",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [
+                        "int"
+                    ],
+                    "parameter_enable": 0,
+                    "patching_rect": [
+                        130.0,
+                        444.0,
+                        216.0,
+                        24.0
+                    ],
+                    "rows": 1,
+                    "size": 6
+                }
+            },
+            {
+                "box": {
+                    "fontname": "Arial",
+                    "fontsize": 13.0,
+                    "id": "c-ind",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [
+                        130.0,
+                        476.0,
+                        200.0,
+                        20.0
+                    ],
+                    "text": "③ 亮的一格是正在响的喇叭"
+                }
+            },
+            {
+                "box": {
+                    "fontname": "Arial",
+                    "fontsize": 13.0,
+                    "id": "c-ind2",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [
+                        130.0,
+                        498.0,
+                        210.0,
+                        20.0
+                    ],
+                    "text": "从左到右：1 2 3 4 5 6"
+                }
+            },
+            {
+                "box": {
+                    "channels": 6,
+                    "id": "gain",
+                    "lastchannelcount": 6,
+                    "maxclass": "live.gain~",
+                    "numinlets": 6,
+                    "numoutlets": 9,
+                    "outlettype": [
+                        "signal",
+                        "signal",
+                        "signal",
+                        "signal",
+                        "signal",
+                        "signal",
+                        "",
+                        "float",
+                        "list"
+                    ],
+                    "parameter_enable": 1,
+                    "patching_rect": [
+                        36.0,
+                        560.0,
+                        340.0,
+                        147.0
+                    ],
+                    "saved_attribute_attributes": {
+                        "valueof": {
+                            "parameter_initial": [
+                                0.0
+                            ],
+                            "parameter_initial_enable": 1,
+                            "parameter_longname": "live.gain~",
+                            "parameter_mmax": 6.0,
+                            "parameter_mmin": -70.0,
+                            "parameter_modmode": 3,
+                            "parameter_shortname": "live.gain~",
+                            "parameter_type": 0,
+                            "parameter_unitstyle": 4
+                        }
+                    },
+                    "varname": "live.gain~"
+                }
+            },
+            {
+                "box": {
+                    "fontname": "Arial",
+                    "fontsize": 13.0,
+                    "id": "c-gain",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [
+                        270.0,
+                        752.0,
+                        220.0,
+                        20.0
+                    ],
+                    "text": "④ 一个推子管六个喇叭"
                 }
             }
         ],
@@ -789,7 +925,7 @@
                     ],
                     "midpoints": [
                         366.5,
-                        400.0
+                        500.0
                     ],
                     "source": [
                         "mul",
@@ -800,7 +936,7 @@
             {
                 "patchline": {
                     "destination": [
-                        "dac",
+                        "gain",
                         0
                     ],
                     "source": [
@@ -813,6 +949,18 @@
                 "patchline": {
                     "destination": [
                         "dac",
+                        0
+                    ],
+                    "source": [
+                        "gain",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [
+                        "gain",
                         1
                     ],
                     "source": [
@@ -825,6 +973,18 @@
                 "patchline": {
                     "destination": [
                         "dac",
+                        1
+                    ],
+                    "source": [
+                        "gain",
+                        1
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [
+                        "gain",
                         2
                     ],
                     "source": [
@@ -837,6 +997,18 @@
                 "patchline": {
                     "destination": [
                         "dac",
+                        2
+                    ],
+                    "source": [
+                        "gain",
+                        2
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [
+                        "gain",
                         3
                     ],
                     "source": [
@@ -849,6 +1021,18 @@
                 "patchline": {
                     "destination": [
                         "dac",
+                        3
+                    ],
+                    "source": [
+                        "gain",
+                        3
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [
+                        "gain",
                         4
                     ],
                     "source": [
@@ -861,15 +1045,101 @@
                 "patchline": {
                     "destination": [
                         "dac",
+                        4
+                    ],
+                    "source": [
+                        "gain",
+                        4
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [
+                        "gain",
                         5
                     ],
                     "source": [
                         "pos",
                         5
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [
+                        "dac",
+                        5
+                    ],
+                    "source": [
+                        "gain",
+                        5
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [
+                        "minus",
+                        0
+                    ],
+                    "midpoints": [
+                        139.5,
+                        378.0
+                    ],
+                    "source": [
+                        "num",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [
+                        "radio",
+                        0
+                    ],
+                    "source": [
+                        "minus",
+                        0
                     ]
                 }
             }
         ],
-        "autosave": 0
+        "autosave": 0,
+        "parameters": {
+            "gain": [
+                "live.gain~",
+                "live.gain~",
+                0
+            ],
+            "parameterbanks": {
+                "0": {
+                    "index": 0,
+                    "name": "",
+                    "parameters": [
+                        "live.gain~",
+                        "-",
+                        "-",
+                        "-",
+                        "-",
+                        "-",
+                        "-",
+                        "-"
+                    ],
+                    "buttons": [
+                        "-",
+                        "-",
+                        "-",
+                        "-",
+                        "-",
+                        "-",
+                        "-",
+                        "-"
+                    ]
+                }
+            },
+            "inherited_shortname": 1
+        }
     }
 }
