@@ -11,9 +11,9 @@
   "classnamespace": "box",
   "rect": [
    40,
-   60,
-   720,
-   640
+   40,
+   1020,
+   762
   ],
   "boxes": [
    {
@@ -23,12 +23,12 @@
      "numinlets": 1,
      "numoutlets": 0,
      "patching_rect": [
-      20.0,
+      220.0,
       16.0,
-      580.0,
+      760,
       40.0
      ],
-     "text": "树叶。一段轻轻的窸窣，自己一个开关。左边是开关，右边循环播放。\n先点开 Max 右下角的喇叭，再点开关。",
+     "text": "树叶。一段窸窣，自己听，也能单独录音。不连接别的 patch。\n先开右下角喇叭。录音：点 open 选保存的位置，录音开关 1 开始、0 停止。",
      "linecount": 2
     }
    },
@@ -39,7 +39,7 @@
      "numinlets": 1,
      "numoutlets": 0,
      "patching_rect": [
-      40.0,
+      240.0,
       68.0,
       360.0,
       22.0
@@ -54,7 +54,7 @@
      "numinlets": 1,
      "numoutlets": 2,
      "patching_rect": [
-      40.0,
+      240.0,
       100.0,
       340.0,
       22.0
@@ -73,7 +73,7 @@
      "numinlets": 1,
      "numoutlets": 0,
      "patching_rect": [
-      40.0,
+      240.0,
       132.0,
       48.0,
       20.0
@@ -88,7 +88,7 @@
      "numinlets": 1,
      "numoutlets": 1,
      "patching_rect": [
-      48.0,
+      248.0,
       158.0,
       24.0,
       24.0
@@ -106,7 +106,7 @@
      "numinlets": 1,
      "numoutlets": 1,
      "patching_rect": [
-      36.0,
+      236.0,
       220.0,
       48.0,
       22.0
@@ -124,7 +124,7 @@
      "numinlets": 3,
      "numoutlets": 2,
      "patching_rect": [
-      120.0,
+      320.0,
       284.0,
       220.0,
       22.0
@@ -143,7 +143,7 @@
      "numinlets": 1,
      "numoutlets": 1,
      "patching_rect": [
-      149.0,
+      349.0,
       220.0,
       52.0,
       22.0
@@ -161,7 +161,7 @@
      "numinlets": 1,
      "numoutlets": 0,
      "patching_rect": [
-      209.0,
+      409.0,
       220.0,
       48.0,
       20.0
@@ -176,7 +176,7 @@
      "numinlets": 2,
      "numoutlets": 1,
      "patching_rect": [
-      178.67,
+      378.67,
       412.0,
       44.0,
       22.0
@@ -194,7 +194,7 @@
      "numinlets": 1,
      "numoutlets": 0,
      "patching_rect": [
-      230.67,
+      430.67,
       412.0,
       48.0,
       20.0
@@ -209,7 +209,7 @@
      "numinlets": 2,
      "numoutlets": 1,
      "patching_rect": [
-      80.0,
+      280.0,
       484.0,
       80.0,
       22.0
@@ -227,8 +227,8 @@
      "numinlets": 2,
      "numoutlets": 0,
      "patching_rect": [
-      65.0,
-      554.0,
+      430,
+      700,
       110.0,
       22.0
      ],
@@ -243,12 +243,79 @@
      "numinlets": 1,
      "numoutlets": 0,
      "patching_rect": [
-      187.0,
-      554.0,
-      360.0,
+      560,
+      700,
+      360,
       22.0
      ],
      "text": "左入口音箱 1，右入口音箱 2。声音在中间。"
+    }
+   },
+   {
+    "box": {
+     "id": "obj-15",
+     "maxclass": "newobj",
+     "numinlets": 3,
+     "numoutlets": 0,
+     "patching_rect": [
+      146.0,
+      648,
+      156,
+      22
+     ],
+     "text": "sfrecord~ 2",
+     "outlettype": []
+    }
+   },
+   {
+    "box": {
+     "id": "obj-16",
+     "maxclass": "toggle",
+     "numinlets": 1,
+     "numoutlets": 1,
+     "patching_rect": [
+      151.0,
+      616,
+      24,
+      24
+     ],
+     "outlettype": [
+      "int"
+     ],
+     "parameter_enable": 0
+    }
+   },
+   {
+    "box": {
+     "id": "obj-17",
+     "maxclass": "message",
+     "numinlets": 2,
+     "numoutlets": 1,
+     "patching_rect": [
+      91.0,
+      618,
+      52,
+      22
+     ],
+     "text": "open",
+     "outlettype": [
+      ""
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "obj-18",
+     "maxclass": "comment",
+     "numinlets": 1,
+     "numoutlets": 0,
+     "patching_rect": [
+      91.0,
+      528,
+      52,
+      20
+     ],
+     "text": "录音"
     }
    }
   ],
@@ -334,6 +401,54 @@
      "destination": [
       "obj-13",
       1
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "obj-17",
+      0
+     ],
+     "destination": [
+      "obj-15",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "obj-16",
+      0
+     ],
+     "destination": [
+      "obj-15",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "obj-12",
+      0
+     ],
+     "destination": [
+      "obj-15",
+      1
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "obj-12",
+      0
+     ],
+     "destination": [
+      "obj-15",
+      2
      ]
     }
    }
