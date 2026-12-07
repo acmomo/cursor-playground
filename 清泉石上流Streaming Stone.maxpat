@@ -1967,6 +1967,341 @@
                     "patching_rect": [20, 40, 720, 36],
                     "text": "吉他空弦开关：1 高音 e → Stone1，2→Stone2，3→Stone3，4→Stone4，5→Stone5，6 低音 E → Bell。再弹一次，开关翻回去。"
                 }
+            },
+            {
+                "box": {
+                    "id" : "obj-141",
+                    "maxclass" : "comment",
+                    "numinlets" : 1,
+                    "numoutlets" : 0,
+                    "patching_rect" : [ 20, 1060, 700, 20 ],
+                    "text" : "ESP32 触摸弦 → 翻 Stone1 开关（和 stone_toggle 1 一样）。先关 Arduino 串口监视器。"
+                }
+            },
+            {
+                "box": {
+                    "id" : "obj-142",
+                    "maxclass" : "toggle",
+                    "numinlets" : 1,
+                    "numoutlets" : 1,
+                    "outlettype" : [ "int" ],
+                    "parameter_enable" : 0,
+                    "patching_rect" : [ 230, 1100, 24, 24 ]
+                }
+            },
+            {
+                "box": {
+                    "id" : "obj-143",
+                    "maxclass" : "comment",
+                    "numinlets" : 1,
+                    "numoutlets" : 0,
+                    "patching_rect" : [ 380, 1102, 400, 20 ],
+                    "text" : "① 打开 = 开始读串口"
+                }
+            },
+            {
+                "box": {
+                    "id" : "obj-144",
+                    "maxclass" : "newobj",
+                    "numinlets" : 2,
+                    "numoutlets" : 1,
+                    "outlettype" : [ "bang" ],
+                    "patching_rect" : [ 230, 1145, 58, 22 ],
+                    "text" : "metro 10"
+                }
+            },
+            {
+                "box": {
+                    "id" : "obj-145",
+                    "maxclass" : "comment",
+                    "numinlets" : 1,
+                    "numoutlets" : 0,
+                    "patching_rect" : [ 380, 1145, 400, 20 ],
+                    "text" : "② 每 10 毫秒问一次串口"
+                }
+            },
+            {
+                "box": {
+                    "id" : "obj-146",
+                    "maxclass" : "message",
+                    "numinlets" : 2,
+                    "numoutlets" : 1,
+                    "outlettype" : [ "" ],
+                    "patching_rect" : [ 20, 1190, 35, 22 ],
+                    "text" : "print"
+                }
+            },
+            {
+                "box": {
+                    "id" : "obj-147",
+                    "maxclass" : "message",
+                    "numinlets" : 2,
+                    "numoutlets" : 1,
+                    "outlettype" : [ "" ],
+                    "patching_rect" : [ 65, 1190, 120, 22 ],
+                    "text" : "port usbmodem1101"
+                }
+            },
+            {
+                "box": {
+                    "id" : "obj-148",
+                    "maxclass" : "comment",
+                    "numinlets" : 1,
+                    "numoutlets" : 0,
+                    "patching_rect" : [ 380, 1190, 420, 20 ],
+                    "text" : "print 在 Max 窗口列出端口；点 port… 选 ESP32"
+                }
+            },
+            {
+                "box": {
+                    "id" : "obj-149",
+                    "maxclass" : "newobj",
+                    "numinlets" : 1,
+                    "numoutlets" : 2,
+                    "outlettype" : [ "int", "" ],
+                    "patching_rect" : [ 230, 1235, 100, 22 ],
+                    "text" : "serial a 115200"
+                }
+            },
+            {
+                "box": {
+                    "id" : "obj-150",
+                    "maxclass" : "comment",
+                    "numinlets" : 1,
+                    "numoutlets" : 0,
+                    "patching_rect" : [ 380, 1235, 420, 20 ],
+                    "text" : "③ 串口，115200 波特率（a 是第一个端口，可改字母）"
+                }
+            },
+            {
+                "box": {
+                    "id" : "obj-151",
+                    "maxclass" : "newobj",
+                    "numinlets" : 1,
+                    "numoutlets" : 3,
+                    "outlettype" : [ "bang", "bang", "" ],
+                    "patching_rect" : [ 230, 1280, 70, 22 ],
+                    "text" : "sel 13 10"
+                }
+            },
+            {
+                "box": {
+                    "id" : "obj-152",
+                    "maxclass" : "comment",
+                    "numinlets" : 1,
+                    "numoutlets" : 0,
+                    "patching_rect" : [ 380, 1280, 420, 20 ],
+                    "text" : "④ 13 = 一行结束；其它字符往下送"
+                }
+            },
+            {
+                "box": {
+                    "id" : "obj-153",
+                    "maxclass" : "newobj",
+                    "numinlets" : 2,
+                    "numoutlets" : 2,
+                    "outlettype" : [ "", "" ],
+                    "patching_rect" : [ 230, 1325, 75, 22 ],
+                    "text" : "zl group 20"
+                }
+            },
+            {
+                "box": {
+                    "id" : "obj-154",
+                    "maxclass" : "comment",
+                    "numinlets" : 1,
+                    "numoutlets" : 0,
+                    "patching_rect" : [ 380, 1325, 420, 20 ],
+                    "text" : "⑤ 把一行的字符攒起来"
+                }
+            },
+            {
+                "box": {
+                    "id" : "obj-155",
+                    "maxclass" : "newobj",
+                    "numinlets" : 3,
+                    "numoutlets" : 1,
+                    "outlettype" : [ "" ],
+                    "patching_rect" : [ 230, 1370, 32, 22 ],
+                    "text" : "itoa"
+                }
+            },
+            {
+                "box": {
+                    "id" : "obj-156",
+                    "maxclass" : "comment",
+                    "numinlets" : 1,
+                    "numoutlets" : 0,
+                    "patching_rect" : [ 380, 1370, 420, 20 ],
+                    "text" : "⑥ 字符码 → 文字"
+                }
+            },
+            {
+                "box": {
+                    "id" : "obj-157",
+                    "maxclass" : "newobj",
+                    "numinlets" : 1,
+                    "numoutlets" : 1,
+                    "outlettype" : [ "" ],
+                    "patching_rect" : [ 230, 1415, 70, 22 ],
+                    "text" : "fromsymbol"
+                }
+            },
+            {
+                "box": {
+                    "id" : "obj-158",
+                    "maxclass" : "comment",
+                    "numinlets" : 1,
+                    "numoutlets" : 0,
+                    "patching_rect" : [ 380, 1415, 420, 20 ],
+                    "text" : "⑦ 文字 → 数字"
+                }
+            },
+            {
+                "box": {
+                    "id" : "obj-159",
+                    "maxclass" : "number",
+                    "numinlets" : 1,
+                    "numoutlets" : 2,
+                    "outlettype" : [ "", "bang" ],
+                    "parameter_enable" : 0,
+                    "patching_rect" : [ 230, 1460, 60, 22 ]
+                }
+            },
+            {
+                "box": {
+                    "id" : "obj-160",
+                    "maxclass" : "comment",
+                    "numinlets" : 1,
+                    "numoutlets" : 0,
+                    "patching_rect" : [ 380, 1460, 420, 20 ],
+                    "text" : "⑧ 原始读数（不碰约 100–500，碰弦 0）"
+                }
+            },
+            {
+                "box": {
+                    "id" : "obj-161",
+                    "maxclass" : "newobj",
+                    "numinlets" : 2,
+                    "numoutlets" : 1,
+                    "outlettype" : [ "int" ],
+                    "patching_rect" : [ 230, 1505, 40, 22 ],
+                    "text" : "< 50"
+                }
+            },
+            {
+                "box": {
+                    "id" : "obj-162",
+                    "maxclass" : "comment",
+                    "numinlets" : 1,
+                    "numoutlets" : 0,
+                    "patching_rect" : [ 380, 1505, 420, 20 ],
+                    "text" : "⑨ 小于 50 = 碰到了 → 1，否则 0"
+                }
+            },
+            {
+                "box": {
+                    "id" : "obj-163",
+                    "maxclass" : "newobj",
+                    "numinlets" : 1,
+                    "numoutlets" : 3,
+                    "outlettype" : [ "", "int", "int" ],
+                    "patching_rect" : [ 230, 1550, 50, 22 ],
+                    "text" : "change"
+                }
+            },
+            {
+                "box": {
+                    "id" : "obj-164",
+                    "maxclass" : "comment",
+                    "numinlets" : 1,
+                    "numoutlets" : 0,
+                    "patching_rect" : [ 380, 1550, 420, 20 ],
+                    "text" : "⑩ 只在 0/1 变化时才放行"
+                }
+            },
+            {
+                "box": {
+                    "id" : "obj-165",
+                    "maxclass" : "newobj",
+                    "numinlets" : 2,
+                    "numoutlets" : 2,
+                    "outlettype" : [ "bang", "" ],
+                    "patching_rect" : [ 230, 1595, 40, 22 ],
+                    "text" : "sel 1"
+                }
+            },
+            {
+                "box": {
+                    "id" : "obj-166",
+                    "maxclass" : "comment",
+                    "numinlets" : 1,
+                    "numoutlets" : 0,
+                    "patching_rect" : [ 380, 1595, 420, 20 ],
+                    "text" : "⑪ 刚碰到的那一下"
+                }
+            },
+            {
+                "box": {
+                    "id" : "obj-167",
+                    "maxclass" : "button",
+                    "numinlets" : 1,
+                    "numoutlets" : 1,
+                    "outlettype" : [ "bang" ],
+                    "parameter_enable" : 0,
+                    "patching_rect" : [ 230, 1640, 24, 24 ]
+                }
+            },
+            {
+                "box": {
+                    "id" : "obj-168",
+                    "maxclass" : "comment",
+                    "numinlets" : 1,
+                    "numoutlets" : 0,
+                    "patching_rect" : [ 380, 1642, 420, 20 ],
+                    "text" : "⑫ 每次触发闪一下"
+                }
+            },
+            {
+                "box": {
+                    "id" : "obj-169",
+                    "maxclass" : "message",
+                    "numinlets" : 2,
+                    "numoutlets" : 1,
+                    "outlettype" : [ "" ],
+                    "patching_rect" : [ 230, 1690, 30, 22 ],
+                    "text" : "1"
+                }
+            },
+            {
+                "box": {
+                    "id" : "obj-170",
+                    "maxclass" : "comment",
+                    "numinlets" : 1,
+                    "numoutlets" : 0,
+                    "patching_rect" : [ 380, 1690, 420, 20 ],
+                    "text" : "⑬ 1 = Stone1"
+                }
+            },
+            {
+                "box": {
+                    "id" : "obj-171",
+                    "maxclass" : "newobj",
+                    "numinlets" : 1,
+                    "numoutlets" : 0,
+                    "patching_rect" : [ 230, 1735, 95, 22 ],
+                    "text" : "s stone_toggle"
+                }
+            },
+            {
+                "box": {
+                    "id" : "obj-172",
+                    "maxclass" : "comment",
+                    "numinlets" : 1,
+                    "numoutlets" : 0,
+                    "patching_rect" : [ 380, 1735, 420, 20 ],
+                    "text" : "⑭ 送给上面的 r stone_toggle → sel 1 → 翻 Stone1"
+                }
             }
 
         ],
@@ -2914,6 +3249,102 @@
                 "patchline": {
                     "destination": [ "obj-57", 0 ],
                     "source": [ "obj-139", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination" : [ "obj-144", 0 ],
+                    "source" : [ "obj-142", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination" : [ "obj-149", 0 ],
+                    "source" : [ "obj-144", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination" : [ "obj-149", 0 ],
+                    "source" : [ "obj-146", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination" : [ "obj-149", 0 ],
+                    "source" : [ "obj-147", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination" : [ "obj-151", 0 ],
+                    "source" : [ "obj-149", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination" : [ "obj-153", 0 ],
+                    "source" : [ "obj-151", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination" : [ "obj-153", 0 ],
+                    "source" : [ "obj-151", 2 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination" : [ "obj-155", 0 ],
+                    "source" : [ "obj-153", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination" : [ "obj-157", 0 ],
+                    "source" : [ "obj-155", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination" : [ "obj-159", 0 ],
+                    "source" : [ "obj-157", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination" : [ "obj-161", 0 ],
+                    "source" : [ "obj-159", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination" : [ "obj-163", 0 ],
+                    "source" : [ "obj-161", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination" : [ "obj-165", 0 ],
+                    "source" : [ "obj-163", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination" : [ "obj-167", 0 ],
+                    "source" : [ "obj-165", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination" : [ "obj-169", 0 ],
+                    "source" : [ "obj-167", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination" : [ "obj-171", 0 ],
+                    "source" : [ "obj-169", 0 ]
                 }
             }
 
