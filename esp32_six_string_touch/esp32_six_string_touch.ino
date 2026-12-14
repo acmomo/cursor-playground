@@ -1,4 +1,5 @@
 // ESP32-C6 六弦触摸 → 串口发「弦号 1/0」给 Max（six_string_touch.maxpat）
+// 现在只用一根感应弦：弦5（GPIO4），Max 里每摸一次轮到下一个开关。
 // 弦1–弦6 = GPIO0–GPIO5。只有状态变化时才发一行：碰到 "5 1"，松开 "5 0"。
 
 const int PINS[6] = {0, 1, 2, 3, 4, 5};
@@ -7,9 +8,9 @@ const int PINS[6] = {0, 1, 2, 3, 4, 5};
 //                   弦1    弦2    弦3    弦4    弦5   弦6
 const bool USE[6] = {false, false, false, false, true, false};
 
-// 不摸约 1600–2300，摸约 400–500
-const float TOUCH_BELOW = 800;         // 平滑值低于它 = 碰到
-const float RELEASE_ABOVE = 1200;      // 平滑值回到它以上 = 松开（比上面高，防抖）
+// 不摸约 1000–2300，摸约 400–500
+const float TOUCH_BELOW = 700;         // 平滑值低于它 = 碰到
+const float RELEASE_ABOVE = 900;       // 平滑值回到它以上 = 松开（比上面高，防抖）
 const unsigned long MIN_GAP_MS = 80;   // 同一根弦两次消息至少隔这么久（毫秒）
 
 // 测试用：改成 true，串口监视器每 0.1 秒显示六个平滑值。

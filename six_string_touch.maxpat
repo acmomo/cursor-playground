@@ -58,7 +58,7 @@
       1000.0,
       20.0
      ],
-     "text": "六弦触摸开关：ESP32-C6 每次变化发一行「弦号 1/0」（1 = 碰到，0 = 松开）。碰一下 = 开，再碰一下 = 关。用前先关掉 Arduino 串口监视器。"
+     "text": "一根弦轮流开关：ESP32-C6 摸弦时发「5 1」，松开发「5 0」。每摸一次，轮到下一个开关翻一下：1 → 2 → … → 6 → 回到 1。"
     }
    },
    {
@@ -73,7 +73,7 @@
       1000.0,
       20.0
      ],
-     "text": "从上往下看：① 开串口 → ⑥ 显示收到的一行 → ⑦ 按弦号分到六列 → 每列：只要 1 → 开关翻一下 → 锁住一段时间。"
+     "text": "用前先关掉 Arduino 串口监视器。从上往下看：①–⑤ 读串口 → ⑥ 显示 → ⑦ 只要 1 → ⑧ 锁定 → ⑨ 数到第几个 → ⑩ 翻那个开关。"
     }
    },
    {
@@ -374,7 +374,7 @@
       380.0,
       20.0
      ],
-     "text": "⑤ 文字 → 两个数字，例如 3 1"
+     "text": "⑤ 文字 → 两个数字，例如 5 1"
     }
    },
    {
@@ -413,40 +413,35 @@
    {
     "box": {
      "id": "obj-23",
-     "maxclass": "comment",
+     "maxclass": "newobj",
      "numinlets": 1,
-     "numoutlets": 0,
+     "numoutlets": 2,
      "patching_rect": [
-      360.0,
-      412.0,
-      700.0,
-      20.0
+      40.0,
+      440.0,
+      70.0,
+      22.0
      ],
-     "text": "⑦ route：第一个数是几，就把后面的 1/0 送到第几列（正下方）"
+     "outlettype": [
+      "int",
+      "int"
+     ],
+     "text": "unpack 0 0"
     }
    },
    {
     "box": {
      "id": "obj-24",
-     "maxclass": "newobj",
-     "numinlets": 2,
-     "numoutlets": 7,
+     "maxclass": "comment",
+     "numinlets": 1,
+     "numoutlets": 0,
      "patching_rect": [
-      40.0,
+      360.0,
       440.0,
-      1267.0,
-      22.0
+      380.0,
+      20.0
      ],
-     "outlettype": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
-     ],
-     "text": "route 1 2 3 4 5 6"
+     "text": "⑦ 拆成两个数：左 = 弦号（不用），右 = 1 摸 / 0 松"
     }
    },
    {
@@ -514,7 +509,7 @@
       400.0,
       20.0
      ],
-     "text": "⑧ 锁定时间（毫秒）：碰完后这段时间不理同一根弦，可直接改"
+     "text": "⑧ 锁定时间（毫秒）：摸完后这段时间再摸不算，可直接改"
     }
    },
    {
@@ -544,33 +539,18 @@
       400.0,
       20.0
      ],
-     "text": "⑧ 无线发给六列里的 r lock_ms"
+     "text": "⑧ 无线发给下面的 r lock_ms"
     }
    },
    {
     "box": {
      "id": "obj-31",
-     "maxclass": "comment",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "patching_rect": [
-      60.0,
-      475.0,
-      60.0,
-      20.0
-     ],
-     "text": "弦1"
-    }
-   },
-   {
-    "box": {
-     "id": "obj-32",
      "maxclass": "newobj",
      "numinlets": 2,
      "numoutlets": 2,
      "patching_rect": [
-      40.0,
-      510.0,
+      103.0,
+      490.0,
       40.0,
       22.0
      ],
@@ -583,13 +563,28 @@
    },
    {
     "box": {
+     "id": "obj-32",
+     "maxclass": "comment",
+     "numinlets": 1,
+     "numoutlets": 0,
+     "patching_rect": [
+      360.0,
+      490.0,
+      400.0,
+      20.0
+     ],
+     "text": "⑦ 只要 1（摸到）；0（松开）走右出口，没接，不管"
+    }
+   },
+   {
+    "box": {
      "id": "obj-33",
      "maxclass": "newobj",
      "numinlets": 2,
      "numoutlets": 1,
      "patching_rect": [
-      40.0,
-      560.0,
+      103.0,
+      540.0,
       65.0,
       22.0
      ],
@@ -602,12 +597,27 @@
    {
     "box": {
      "id": "obj-34",
+     "maxclass": "comment",
+     "numinlets": 1,
+     "numoutlets": 0,
+     "patching_rect": [
+      360.0,
+      540.0,
+      400.0,
+      20.0
+     ],
+     "text": "⑧ 门：放过一下就关上"
+    }
+   },
+   {
+    "box": {
+     "id": "obj-35",
      "maxclass": "newobj",
      "numinlets": 0,
      "numoutlets": 1,
      "patching_rect": [
-      158.0,
-      600.0,
+      221.0,
+      580.0,
       65.0,
       22.0
      ],
@@ -619,31 +629,46 @@
    },
    {
     "box": {
-     "id": "obj-35",
-     "maxclass": "toggle",
+     "id": "obj-36",
+     "maxclass": "comment",
+     "numinlets": 1,
+     "numoutlets": 0,
+     "patching_rect": [
+      360.0,
+      580.0,
+      400.0,
+      20.0
+     ],
+     "text": "⑧ 收到锁定时间 → 送进 delay 右入口"
+    }
+   },
+   {
+    "box": {
+     "id": "obj-37",
+     "maxclass": "button",
      "numinlets": 1,
      "numoutlets": 1,
      "patching_rect": [
-      40.0,
-      640.0,
+      103.0,
+      620.0,
       24.0,
       24.0
      ],
      "outlettype": [
-      "int"
+      "bang"
      ],
      "parameter_enable": 0
     }
    },
    {
     "box": {
-     "id": "obj-36",
+     "id": "obj-38",
      "maxclass": "newobj",
      "numinlets": 2,
      "numoutlets": 1,
      "patching_rect": [
-      120.0,
-      640.0,
+      183.0,
+      620.0,
       45.0,
       22.0
      ],
@@ -655,103 +680,70 @@
    },
    {
     "box": {
-     "id": "obj-37",
-     "maxclass": "comment",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "patching_rect": [
-      40.0,
-      690.0,
-      80.0,
-      20.0
-     ],
-     "text": "弦1 开关"
-    }
-   },
-   {
-    "box": {
-     "id": "obj-38",
-     "maxclass": "comment",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "patching_rect": [
-      270.0,
-      475.0,
-      60.0,
-      20.0
-     ],
-     "text": "弦2"
-    }
-   },
-   {
-    "box": {
      "id": "obj-39",
-     "maxclass": "newobj",
-     "numinlets": 2,
-     "numoutlets": 2,
+     "maxclass": "comment",
+     "numinlets": 1,
+     "numoutlets": 0,
      "patching_rect": [
-      250.0,
-      510.0,
-      40.0,
-      22.0
+      360.0,
+      622.0,
+      400.0,
+      20.0
      ],
-     "outlettype": [
-      "bang",
-      ""
-     ],
-     "text": "sel 1"
+     "text": "⑧ 按钮闪 = 算一次；delay 等锁定时间后绕回去开门"
     }
    },
    {
     "box": {
      "id": "obj-40",
      "maxclass": "newobj",
-     "numinlets": 2,
-     "numoutlets": 1,
+     "numinlets": 3,
+     "numoutlets": 4,
      "patching_rect": [
-      250.0,
-      560.0,
-      65.0,
+      103.0,
+      680.0,
+      75.0,
       22.0
      ],
      "outlettype": [
-      "bang"
+      "int",
+      "",
+      "",
+      ""
      ],
-     "text": "onebang 1"
+     "text": "counter 1 6"
     }
    },
    {
     "box": {
      "id": "obj-41",
-     "maxclass": "newobj",
-     "numinlets": 0,
-     "numoutlets": 1,
+     "maxclass": "comment",
+     "numinlets": 1,
+     "numoutlets": 0,
      "patching_rect": [
-      368.0,
-      600.0,
-      65.0,
-      22.0
+      360.0,
+      680.0,
+      400.0,
+      20.0
      ],
-     "outlettype": [
-      ""
-     ],
-     "text": "r lock_ms"
+     "text": "⑨ 每摸一次 +1：1 → 2 → … → 6 → 1"
     }
    },
    {
     "box": {
      "id": "obj-42",
-     "maxclass": "toggle",
+     "maxclass": "number",
      "numinlets": 1,
-     "numoutlets": 1,
+     "numoutlets": 2,
      "patching_rect": [
-      250.0,
-      640.0,
-      24.0,
-      24.0
+      200.0,
+      720.0,
+      50.0,
+      22.0
      ],
      "outlettype": [
-      "int"
+      "",
+      "bang"
      ],
      "parameter_enable": 0
     }
@@ -759,34 +751,40 @@
    {
     "box": {
      "id": "obj-43",
-     "maxclass": "newobj",
-     "numinlets": 2,
-     "numoutlets": 1,
+     "maxclass": "comment",
+     "numinlets": 1,
+     "numoutlets": 0,
      "patching_rect": [
-      330.0,
-      640.0,
-      45.0,
-      22.0
+      360.0,
+      720.0,
+      400.0,
+      20.0
      ],
-     "outlettype": [
-      "bang"
-     ],
-     "text": "delay"
+     "text": "⑨ 显示现在轮到第几个开关"
     }
    },
    {
     "box": {
      "id": "obj-44",
-     "maxclass": "comment",
-     "numinlets": 1,
-     "numoutlets": 0,
+     "maxclass": "newobj",
+     "numinlets": 7,
+     "numoutlets": 7,
      "patching_rect": [
-      250.0,
-      690.0,
-      80.0,
-      20.0
+      103.0,
+      760.0,
+      367.0,
+      22.0
      ],
-     "text": "弦2 开关"
+     "outlettype": [
+      "bang",
+      "bang",
+      "bang",
+      "bang",
+      "bang",
+      "bang",
+      ""
+     ],
+     "text": "sel 1 2 3 4 5 6"
     }
    },
    {
@@ -796,78 +794,23 @@
      "numinlets": 1,
      "numoutlets": 0,
      "patching_rect": [
-      480.0,
-      475.0,
-      60.0,
+      490.0,
+      760.0,
+      400.0,
       20.0
      ],
-     "text": "弦3"
+     "text": "⑩ 是几就从第几个出口打一下（正下方的开关）"
     }
    },
    {
     "box": {
      "id": "obj-46",
-     "maxclass": "newobj",
-     "numinlets": 2,
-     "numoutlets": 2,
-     "patching_rect": [
-      460.0,
-      510.0,
-      40.0,
-      22.0
-     ],
-     "outlettype": [
-      "bang",
-      ""
-     ],
-     "text": "sel 1"
-    }
-   },
-   {
-    "box": {
-     "id": "obj-47",
-     "maxclass": "newobj",
-     "numinlets": 2,
-     "numoutlets": 1,
-     "patching_rect": [
-      460.0,
-      560.0,
-      65.0,
-      22.0
-     ],
-     "outlettype": [
-      "bang"
-     ],
-     "text": "onebang 1"
-    }
-   },
-   {
-    "box": {
-     "id": "obj-48",
-     "maxclass": "newobj",
-     "numinlets": 0,
-     "numoutlets": 1,
-     "patching_rect": [
-      578.0,
-      600.0,
-      65.0,
-      22.0
-     ],
-     "outlettype": [
-      ""
-     ],
-     "text": "r lock_ms"
-    }
-   },
-   {
-    "box": {
-     "id": "obj-49",
      "maxclass": "toggle",
      "numinlets": 1,
      "numoutlets": 1,
      "patching_rect": [
-      460.0,
-      640.0,
+      103.0,
+      810.0,
       24.0,
       24.0
      ],
@@ -879,20 +822,68 @@
    },
    {
     "box": {
-     "id": "obj-50",
-     "maxclass": "newobj",
-     "numinlets": 2,
+     "id": "obj-47",
+     "maxclass": "comment",
+     "numinlets": 1,
+     "numoutlets": 0,
+     "patching_rect": [
+      103.0,
+      840.0,
+      50.0,
+      20.0
+     ],
+     "text": "开关1"
+    }
+   },
+   {
+    "box": {
+     "id": "obj-48",
+     "maxclass": "toggle",
+     "numinlets": 1,
      "numoutlets": 1,
      "patching_rect": [
-      540.0,
-      640.0,
-      45.0,
-      22.0
+      163.0,
+      810.0,
+      24.0,
+      24.0
      ],
      "outlettype": [
-      "bang"
+      "int"
      ],
-     "text": "delay"
+     "parameter_enable": 0
+    }
+   },
+   {
+    "box": {
+     "id": "obj-49",
+     "maxclass": "comment",
+     "numinlets": 1,
+     "numoutlets": 0,
+     "patching_rect": [
+      163.0,
+      840.0,
+      50.0,
+      20.0
+     ],
+     "text": "开关2"
+    }
+   },
+   {
+    "box": {
+     "id": "obj-50",
+     "maxclass": "toggle",
+     "numinlets": 1,
+     "numoutlets": 1,
+     "patching_rect": [
+      223.0,
+      810.0,
+      24.0,
+      24.0
+     ],
+     "outlettype": [
+      "int"
+     ],
+     "parameter_enable": 0
     }
    },
    {
@@ -902,82 +893,78 @@
      "numinlets": 1,
      "numoutlets": 0,
      "patching_rect": [
-      460.0,
-      690.0,
-      80.0,
+      223.0,
+      840.0,
+      50.0,
       20.0
      ],
-     "text": "弦3 开关"
+     "text": "开关3"
     }
    },
    {
     "box": {
      "id": "obj-52",
-     "maxclass": "comment",
+     "maxclass": "toggle",
      "numinlets": 1,
-     "numoutlets": 0,
+     "numoutlets": 1,
      "patching_rect": [
-      690.0,
-      475.0,
-      60.0,
-      20.0
+      283.0,
+      810.0,
+      24.0,
+      24.0
      ],
-     "text": "弦4"
+     "outlettype": [
+      "int"
+     ],
+     "parameter_enable": 0
     }
    },
    {
     "box": {
      "id": "obj-53",
-     "maxclass": "newobj",
-     "numinlets": 2,
-     "numoutlets": 2,
+     "maxclass": "comment",
+     "numinlets": 1,
+     "numoutlets": 0,
      "patching_rect": [
-      670.0,
-      510.0,
-      40.0,
-      22.0
+      283.0,
+      840.0,
+      50.0,
+      20.0
      ],
-     "outlettype": [
-      "bang",
-      ""
-     ],
-     "text": "sel 1"
+     "text": "开关4"
     }
    },
    {
     "box": {
      "id": "obj-54",
-     "maxclass": "newobj",
-     "numinlets": 2,
+     "maxclass": "toggle",
+     "numinlets": 1,
      "numoutlets": 1,
      "patching_rect": [
-      670.0,
-      560.0,
-      65.0,
-      22.0
+      343.0,
+      810.0,
+      24.0,
+      24.0
      ],
      "outlettype": [
-      "bang"
+      "int"
      ],
-     "text": "onebang 1"
+     "parameter_enable": 0
     }
    },
    {
     "box": {
      "id": "obj-55",
-     "maxclass": "newobj",
-     "numinlets": 0,
-     "numoutlets": 1,
+     "maxclass": "comment",
+     "numinlets": 1,
+     "numoutlets": 0,
      "patching_rect": [
-      788.0,
-      600.0,
-      65.0,
-      22.0
+      343.0,
+      840.0,
+      50.0,
+      20.0
      ],
-     "outlettype": [
-      ""
-     ],
-     "text": "r lock_ms"
+     "text": "开关5"
     }
    },
    {
@@ -987,8 +974,8 @@
      "numinlets": 1,
      "numoutlets": 1,
      "patching_rect": [
-      670.0,
-      640.0,
+      403.0,
+      810.0,
       24.0,
       24.0
      ],
@@ -1001,19 +988,16 @@
    {
     "box": {
      "id": "obj-57",
-     "maxclass": "newobj",
-     "numinlets": 2,
-     "numoutlets": 1,
+     "maxclass": "comment",
+     "numinlets": 1,
+     "numoutlets": 0,
      "patching_rect": [
-      750.0,
-      640.0,
-      45.0,
-      22.0
+      403.0,
+      840.0,
+      50.0,
+      20.0
      ],
-     "outlettype": [
-      "bang"
-     ],
-     "text": "delay"
+     "text": "开关6"
     }
    },
    {
@@ -1023,359 +1007,12 @@
      "numinlets": 1,
      "numoutlets": 0,
      "patching_rect": [
-      670.0,
-      690.0,
-      80.0,
+      490.0,
+      812.0,
+      400.0,
       20.0
      ],
-     "text": "弦4 开关"
-    }
-   },
-   {
-    "box": {
-     "id": "obj-59",
-     "maxclass": "comment",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "patching_rect": [
-      900.0,
-      475.0,
-      60.0,
-      20.0
-     ],
-     "text": "弦5"
-    }
-   },
-   {
-    "box": {
-     "id": "obj-60",
-     "maxclass": "newobj",
-     "numinlets": 2,
-     "numoutlets": 2,
-     "patching_rect": [
-      880.0,
-      510.0,
-      40.0,
-      22.0
-     ],
-     "outlettype": [
-      "bang",
-      ""
-     ],
-     "text": "sel 1"
-    }
-   },
-   {
-    "box": {
-     "id": "obj-61",
-     "maxclass": "newobj",
-     "numinlets": 2,
-     "numoutlets": 1,
-     "patching_rect": [
-      880.0,
-      560.0,
-      65.0,
-      22.0
-     ],
-     "outlettype": [
-      "bang"
-     ],
-     "text": "onebang 1"
-    }
-   },
-   {
-    "box": {
-     "id": "obj-62",
-     "maxclass": "newobj",
-     "numinlets": 0,
-     "numoutlets": 1,
-     "patching_rect": [
-      998.0,
-      600.0,
-      65.0,
-      22.0
-     ],
-     "outlettype": [
-      ""
-     ],
-     "text": "r lock_ms"
-    }
-   },
-   {
-    "box": {
-     "id": "obj-63",
-     "maxclass": "toggle",
-     "numinlets": 1,
-     "numoutlets": 1,
-     "patching_rect": [
-      880.0,
-      640.0,
-      24.0,
-      24.0
-     ],
-     "outlettype": [
-      "int"
-     ],
-     "parameter_enable": 0
-    }
-   },
-   {
-    "box": {
-     "id": "obj-64",
-     "maxclass": "newobj",
-     "numinlets": 2,
-     "numoutlets": 1,
-     "patching_rect": [
-      960.0,
-      640.0,
-      45.0,
-      22.0
-     ],
-     "outlettype": [
-      "bang"
-     ],
-     "text": "delay"
-    }
-   },
-   {
-    "box": {
-     "id": "obj-65",
-     "maxclass": "comment",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "patching_rect": [
-      880.0,
-      690.0,
-      80.0,
-      20.0
-     ],
-     "text": "弦5 开关"
-    }
-   },
-   {
-    "box": {
-     "id": "obj-66",
-     "maxclass": "comment",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "patching_rect": [
-      1110.0,
-      475.0,
-      60.0,
-      20.0
-     ],
-     "text": "弦6"
-    }
-   },
-   {
-    "box": {
-     "id": "obj-67",
-     "maxclass": "newobj",
-     "numinlets": 2,
-     "numoutlets": 2,
-     "patching_rect": [
-      1090.0,
-      510.0,
-      40.0,
-      22.0
-     ],
-     "outlettype": [
-      "bang",
-      ""
-     ],
-     "text": "sel 1"
-    }
-   },
-   {
-    "box": {
-     "id": "obj-68",
-     "maxclass": "newobj",
-     "numinlets": 2,
-     "numoutlets": 1,
-     "patching_rect": [
-      1090.0,
-      560.0,
-      65.0,
-      22.0
-     ],
-     "outlettype": [
-      "bang"
-     ],
-     "text": "onebang 1"
-    }
-   },
-   {
-    "box": {
-     "id": "obj-69",
-     "maxclass": "newobj",
-     "numinlets": 0,
-     "numoutlets": 1,
-     "patching_rect": [
-      1208.0,
-      600.0,
-      65.0,
-      22.0
-     ],
-     "outlettype": [
-      ""
-     ],
-     "text": "r lock_ms"
-    }
-   },
-   {
-    "box": {
-     "id": "obj-70",
-     "maxclass": "toggle",
-     "numinlets": 1,
-     "numoutlets": 1,
-     "patching_rect": [
-      1090.0,
-      640.0,
-      24.0,
-      24.0
-     ],
-     "outlettype": [
-      "int"
-     ],
-     "parameter_enable": 0
-    }
-   },
-   {
-    "box": {
-     "id": "obj-71",
-     "maxclass": "newobj",
-     "numinlets": 2,
-     "numoutlets": 1,
-     "patching_rect": [
-      1170.0,
-      640.0,
-      45.0,
-      22.0
-     ],
-     "outlettype": [
-      "bang"
-     ],
-     "text": "delay"
-    }
-   },
-   {
-    "box": {
-     "id": "obj-72",
-     "maxclass": "comment",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "patching_rect": [
-      1090.0,
-      690.0,
-      80.0,
-      20.0
-     ],
-     "text": "弦6 开关"
-    }
-   },
-   {
-    "box": {
-     "id": "obj-73",
-     "maxclass": "comment",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "patching_rect": [
-      40.0,
-      730.0,
-      1000.0,
-      20.0
-     ],
-     "text": "每一列都一样（以弦1为例）："
-    }
-   },
-   {
-    "box": {
-     "id": "obj-74",
-     "maxclass": "comment",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "patching_rect": [
-      40.0,
-      754.0,
-      1000.0,
-      20.0
-     ],
-     "text": "A  sel 1：route 送来 1（碰到）就从左出口打一下；0（松开）走右出口，没接，不管。"
-    }
-   },
-   {
-    "box": {
-     "id": "obj-75",
-     "maxclass": "comment",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "patching_rect": [
-      40.0,
-      778.0,
-      1000.0,
-      20.0
-     ],
-     "text": "B  onebang 1：门。开着时放一下 bang 就自己关上，这段时间再碰都过不去。"
-    }
-   },
-   {
-    "box": {
-     "id": "obj-76",
-     "maxclass": "comment",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "patching_rect": [
-      40.0,
-      802.0,
-      1000.0,
-      20.0
-     ],
-     "text": "C  toggle（弦1 开关）：收到 bang 就翻一下：关 → 开，开 → 关。"
-    }
-   },
-   {
-    "box": {
-     "id": "obj-77",
-     "maxclass": "comment",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "patching_rect": [
-      40.0,
-      826.0,
-      1000.0,
-      20.0
-     ],
-     "text": "D  delay：同时收到 onebang 的 bang，等「锁定时间」毫秒后，从出口绕回 onebang 右入口，把门重新打开。"
-    }
-   },
-   {
-    "box": {
-     "id": "obj-78",
-     "maxclass": "comment",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "patching_rect": [
-      40.0,
-      850.0,
-      1000.0,
-      20.0
-     ],
-     "text": "E  r lock_ms：接收右上角的锁定时间，送进 delay 右入口（设定等多久）。"
-    }
-   },
-   {
-    "box": {
-     "id": "obj-79",
-     "maxclass": "comment",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "patching_rect": [
-      40.0,
-      874.0,
-      1000.0,
-      20.0
-     ],
-     "text": "开关的输出口现在没接，以后可以接到你要控制的声音。"
+     "text": "⑩ 收到就翻：关 → 开，开 → 关。输出口以后接声音"
     }
    }
   ],
@@ -1495,7 +1132,7 @@
       0
      ],
      "destination": [
-      "obj-24",
+      "obj-23",
       0
      ]
     }
@@ -1539,11 +1176,11 @@
    {
     "patchline": {
      "source": [
-      "obj-24",
-      0
+      "obj-23",
+      1
      ],
      "destination": [
-      "obj-32",
+      "obj-31",
       0
      ]
     }
@@ -1551,7 +1188,7 @@
    {
     "patchline": {
      "source": [
-      "obj-32",
+      "obj-31",
       0
      ],
      "destination": [
@@ -1567,31 +1204,31 @@
       0
      ],
      "destination": [
+      "obj-37",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "obj-33",
+      0
+     ],
+     "destination": [
+      "obj-38",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
       "obj-35",
       0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-33",
-      0
      ],
      "destination": [
-      "obj-36",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-34",
-      0
-     ],
-     "destination": [
-      "obj-36",
+      "obj-38",
       1
      ]
     }
@@ -1599,7 +1236,7 @@
    {
     "patchline": {
      "source": [
-      "obj-36",
+      "obj-38",
       0
      ],
      "destination": [
@@ -1607,33 +1244,21 @@
       1
      ],
      "midpoints": [
-      124.5,
-      675.0,
-      235.0,
-      675.0,
-      235.0,
-      548.0,
-      101.5,
-      548.0
+      186.5,
+      655.0,
+      300.0,
+      655.0,
+      300.0,
+      528.0,
+      164.5,
+      528.0
      ]
     }
    },
    {
     "patchline": {
      "source": [
-      "obj-24",
-      1
-     ],
-     "destination": [
-      "obj-39",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-39",
+      "obj-37",
       0
      ],
      "destination": [
@@ -1661,7 +1286,7 @@
       0
      ],
      "destination": [
-      "obj-43",
+      "obj-44",
       0
      ]
     }
@@ -1669,80 +1294,34 @@
    {
     "patchline": {
      "source": [
-      "obj-41",
-      0
-     ],
-     "destination": [
-      "obj-43",
-      1
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-43",
+      "obj-44",
       0
      ],
      "destination": [
-      "obj-40",
-      1
-     ],
-     "midpoints": [
-      334.5,
-      675.0,
-      445.0,
-      675.0,
-      445.0,
-      548.0,
-      311.5,
-      548.0
+      "obj-46",
+      0
      ]
     }
    },
    {
     "patchline": {
      "source": [
-      "obj-24",
+      "obj-44",
+      1
+     ],
+     "destination": [
+      "obj-48",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "obj-44",
       2
      ],
      "destination": [
-      "obj-46",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-46",
-      0
-     ],
-     "destination": [
-      "obj-47",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-47",
-      0
-     ],
-     "destination": [
-      "obj-49",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-47",
-      0
-     ],
-     "destination": [
       "obj-50",
       0
      ]
@@ -1751,45 +1330,11 @@
    {
     "patchline": {
      "source": [
-      "obj-48",
-      0
-     ],
-     "destination": [
-      "obj-50",
-      1
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-50",
-      0
-     ],
-     "destination": [
-      "obj-47",
-      1
-     ],
-     "midpoints": [
-      544.5,
-      675.0,
-      655.0,
-      675.0,
-      655.0,
-      548.0,
-      521.5,
-      548.0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-24",
+      "obj-44",
       3
      ],
      "destination": [
-      "obj-53",
+      "obj-52",
       0
      ]
     }
@@ -1797,8 +1342,8 @@
    {
     "patchline": {
      "source": [
-      "obj-53",
-      0
+      "obj-44",
+      4
      ],
      "destination": [
       "obj-54",
@@ -1809,222 +1354,12 @@
    {
     "patchline": {
      "source": [
-      "obj-54",
-      0
+      "obj-44",
+      5
      ],
      "destination": [
       "obj-56",
       0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-54",
-      0
-     ],
-     "destination": [
-      "obj-57",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-55",
-      0
-     ],
-     "destination": [
-      "obj-57",
-      1
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-57",
-      0
-     ],
-     "destination": [
-      "obj-54",
-      1
-     ],
-     "midpoints": [
-      754.5,
-      675.0,
-      865.0,
-      675.0,
-      865.0,
-      548.0,
-      731.5,
-      548.0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-24",
-      4
-     ],
-     "destination": [
-      "obj-60",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-60",
-      0
-     ],
-     "destination": [
-      "obj-61",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-61",
-      0
-     ],
-     "destination": [
-      "obj-63",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-61",
-      0
-     ],
-     "destination": [
-      "obj-64",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-62",
-      0
-     ],
-     "destination": [
-      "obj-64",
-      1
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-64",
-      0
-     ],
-     "destination": [
-      "obj-61",
-      1
-     ],
-     "midpoints": [
-      964.5,
-      675.0,
-      1075.0,
-      675.0,
-      1075.0,
-      548.0,
-      941.5,
-      548.0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-24",
-      5
-     ],
-     "destination": [
-      "obj-67",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-67",
-      0
-     ],
-     "destination": [
-      "obj-68",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-68",
-      0
-     ],
-     "destination": [
-      "obj-70",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-68",
-      0
-     ],
-     "destination": [
-      "obj-71",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-69",
-      0
-     ],
-     "destination": [
-      "obj-71",
-      1
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-71",
-      0
-     ],
-     "destination": [
-      "obj-68",
-      1
-     ],
-     "midpoints": [
-      1174.5,
-      675.0,
-      1285.0,
-      675.0,
-      1285.0,
-      548.0,
-      1151.5,
-      548.0
      ]
     }
    }
