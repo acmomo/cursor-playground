@@ -10,10 +10,10 @@
   },
   "classnamespace": "box",
   "rect": [
+   20,
    40,
-   40,
-   1020,
-   762
+   1076,
+   872
   ],
   "boxes": [
    {
@@ -23,13 +23,13 @@
      "numinlets": 1,
      "numoutlets": 0,
      "patching_rect": [
-      220.0,
-      16.0,
-      760,
-      40.0
+      124,
+      8,
+      460,
+      54
      ],
-     "text": "树叶。一段窸窣，自己听，也能单独录音。不连接别的 patch。\n先开右下角喇叭。录音：点 open 选保存的位置，录音开关 1 开始、0 停止。",
-     "linecount": 2
+     "text": "1. 打开这个 patch\n2. 点左边的大喇叭，打开声音\n3. 点开关，就能听见",
+     "linecount": 3
     }
    },
    {
@@ -40,7 +40,7 @@
      "numoutlets": 0,
      "patching_rect": [
       240.0,
-      68.0,
+      104,
       360.0,
       22.0
      ],
@@ -55,7 +55,7 @@
      "numoutlets": 2,
      "patching_rect": [
       240.0,
-      100.0,
+      210.0,
       340.0,
       22.0
      ],
@@ -74,7 +74,7 @@
      "numoutlets": 0,
      "patching_rect": [
       240.0,
-      132.0,
+      242.0,
       48.0,
       20.0
      ],
@@ -89,7 +89,7 @@
      "numoutlets": 1,
      "patching_rect": [
       248.0,
-      158.0,
+      268.0,
       24.0,
       24.0
      ],
@@ -107,7 +107,7 @@
      "numoutlets": 1,
      "patching_rect": [
       236.0,
-      220.0,
+      330.0,
       48.0,
       22.0
      ],
@@ -125,7 +125,7 @@
      "numoutlets": 2,
      "patching_rect": [
       320.0,
-      284.0,
+      394.0,
       220.0,
       22.0
      ],
@@ -144,7 +144,7 @@
      "numoutlets": 1,
      "patching_rect": [
       349.0,
-      220.0,
+      330.0,
       52.0,
       22.0
      ],
@@ -162,7 +162,7 @@
      "numoutlets": 0,
      "patching_rect": [
       409.0,
-      220.0,
+      330.0,
       48.0,
       20.0
      ],
@@ -177,7 +177,7 @@
      "numoutlets": 1,
      "patching_rect": [
       378.67,
-      412.0,
+      522.0,
       44.0,
       22.0
      ],
@@ -195,7 +195,7 @@
      "numoutlets": 0,
      "patching_rect": [
       430.67,
-      412.0,
+      522.0,
       48.0,
       20.0
      ],
@@ -210,7 +210,7 @@
      "numoutlets": 1,
      "patching_rect": [
       280.0,
-      484.0,
+      594.0,
       80.0,
       22.0
      ],
@@ -228,7 +228,7 @@
      "numoutlets": 0,
      "patching_rect": [
       430,
-      700,
+      810,
       110.0,
       22.0
      ],
@@ -244,11 +244,11 @@
      "numoutlets": 0,
      "patching_rect": [
       560,
-      700,
-      360,
+      810,
+      480,
       22.0
      ],
-     "text": "左入口音箱 1，右入口音箱 2。声音在中间。"
+     "text": "左入口音箱 1，右入口音箱 2。声音在中间。先点左上角的大喇叭。"
     }
    },
    {
@@ -259,7 +259,7 @@
      "numoutlets": 0,
      "patching_rect": [
       146.0,
-      648,
+      758,
       156,
       22
      ],
@@ -275,7 +275,7 @@
      "numoutlets": 1,
      "patching_rect": [
       151.0,
-      616,
+      726,
       24,
       24
      ],
@@ -293,7 +293,7 @@
      "numoutlets": 1,
      "patching_rect": [
       91.0,
-      618,
+      728,
       52,
       22
      ],
@@ -311,11 +311,79 @@
      "numoutlets": 0,
      "patching_rect": [
       91.0,
-      528,
+      638,
       52,
       20
      ],
      "text": "录音"
+    }
+   },
+   {
+    "box": {
+     "id": "obj-19",
+     "maxclass": "ezdac~",
+     "numinlets": 2,
+     "numoutlets": 0,
+     "patching_rect": [
+      16.0,
+      8.0,
+      92.0,
+      92.0
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "obj-20",
+     "maxclass": "newobj",
+     "numinlets": 1,
+     "numoutlets": 1,
+     "patching_rect": [
+      240.0,
+      132.0,
+      72.0,
+      22.0
+     ],
+     "text": "loadbang",
+     "outlettype": [
+      "bang"
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "obj-21",
+     "maxclass": "message",
+     "numinlets": 2,
+     "numoutlets": 1,
+     "patching_rect": [
+      240.0,
+      164.0,
+      320.0,
+      22.0
+     ],
+     "text": "replace \"质感类嘻嘻索索 一段.WAV\"",
+     "outlettype": [
+      ""
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "obj-22",
+     "maxclass": "message",
+     "numinlets": 2,
+     "numoutlets": 1,
+     "patching_rect": [
+      652.0,
+      346.0,
+      84.0,
+      22.0
+     ],
+     "text": "startloop",
+     "outlettype": [
+      ""
+     ]
     }
    }
   ],
@@ -449,6 +517,54 @@
      "destination": [
       "obj-15",
       2
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "obj-20",
+      0
+     ],
+     "destination": [
+      "obj-21",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "obj-21",
+      0
+     ],
+     "destination": [
+      "obj-3",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "obj-3",
+      1
+     ],
+     "destination": [
+      "obj-22",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "obj-22",
+      0
+     ],
+     "destination": [
+      "obj-7",
+      0
      ]
     }
    }
